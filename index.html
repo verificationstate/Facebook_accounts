@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تنبيه أمني من فيسبوك - تسجيل دخول غير معتاد</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        
+        :root {
+            --facebook-blue: #1877F2;
+            --facebook-dark-blue: #0A5BC4;
+            --facebook-light-blue: #E7F3FF;
+            --facebook-gray: #F0F2F5;
+            --facebook-dark-gray: #65676B;
+            --facebook-black: #1C1E21;
+            --facebook-white: #FFFFFF;
+            --facebook-green: #42B72A;
+            --facebook-red: #FA383E;
+        }
+        
+        body {
+            background-color: var(--facebook-gray);
+            color: var(--facebook-black);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--facebook-white);
+            border-radius: 12px;
+            box-shadow: 0 2px 16px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            border-top: 4px solid var(--facebook-blue);
+        }
+        
+        .header {
+            background-color: var(--facebook-blue);
+            padding: 25px 30px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .facebook-logo {
+            font-size: 32px;
+            color: var(--facebook-white);
+            background-color: var(--facebook-white);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--facebook-blue);
+            font-weight: bold;
+        }
+        
+        .header h1 {
+            color: var(--facebook-white);
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        .header p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-top: 8px;
+            font-size: 15px;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .alert-box {
+            background-color: var(--facebook-light-blue);
+            border: 1px solid var(--facebook-blue);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        
+        .alert-icon {
+            color: var(--facebook-blue);
+            font-size: 24px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        
+        .alert-box p {
+            color: var(--facebook-black);
+            font-size: 16px;
+            font-weight: 500;
+        }
+        
+        .message-box {
+            background-color: var(--facebook-gray);
+            padding: 22px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border-left: 4px solid var(--facebook-dark-gray);
+        }
+        
+        .message-box p {
+            font-size: 16px;
+            margin-bottom: 12px;
+            color: var(--facebook-black);
+        }
+        
+        .message-box p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .highlight {
+            color: var(--facebook-dark-blue);
+            font-weight: 600;
+        }
+        
+        .verify-container {
+            background-color: var(--facebook-white);
+            border: 1px solid #DADDE1;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .verify-container h3 {
+            color: var(--facebook-black);
+            margin-bottom: 20px;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .verify-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--facebook-blue);
+            color: var(--facebook-white);
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            max-width: 300px;
+        }
+        
+        .verify-btn:hover {
+            background-color: var(--facebook-dark-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .verify-btn i {
+            margin-left: 8px;
+        }
+        
+        .link-warning {
+            margin-top: 15px;
+            font-size: 14px;
+            color: var(--facebook-dark-gray);
+            padding: 10px;
+            background-color: rgba(250, 56, 62, 0.05);
+            border-radius: 6px;
+            border: 1px solid rgba(250, 56, 62, 0.1);
+        }
+        
+        .link-warning i {
+            color: var(--facebook-red);
+            margin-left: 5px;
+        }
+        
+        .security-section {
+            margin-top: 30px;
+            background-color: var(--facebook-white);
+            border-radius: 8px;
+            padding: 20px;
+            border: 1px solid #E4E6EB;
+        }
+        
+        .security-section h3 {
+            color: var(--facebook-black);
+            margin-bottom: 15px;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .security-list {
+            list-style-type: none;
+        }
+        
+        .security-list li {
+            margin-bottom: 12px;
+            padding-right: 10px;
+            position: relative;
+            color: var(--facebook-dark-gray);
+        }
+        
+        .security-list li:before {
+            content: "✓";
+            color: var(--facebook-green);
+            font-weight: bold;
+            position: absolute;
+            right: -15px;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid #E4E6EB;
+            color: var(--facebook-dark-gray);
+            font-size: 14px;
+            background-color: var(--facebook-gray);
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .footer-links a {
+            color: var(--facebook-blue);
+            text-decoration: none;
+            font-size: 13px;
+        }
+        
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        
+        .meta-badge {
+            display: inline-flex;
+            align-items: center;
+            background-color: var(--facebook-blue);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                border-radius: 8px;
+            }
+            
+            .header, .content {
+                padding: 20px;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+            
+            .message-box p, .alert-box p {
+                font-size: 15px;
+            }
+            
+            .verify-btn {
+                padding: 14px 20px;
+                font-size: 15px;
+            }
+        }
+        
+        /* تأثيرات الظهور */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <div class="facebook-logo">f</div>
+                <div>
+                    <h1>مركز حماية فيسبوك</h1>
+                    <p>نظام الحماية والأمان لحسابات فيسبوك</p>
+                </div>
+            </div>
+            <div class="meta-badge">
+                <i class="fas fa-shield-alt" style="margin-left: 5px;"></i>
+                Meta Verified
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="alert-box fade-in">
+                <div class="alert-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <p>تنبيه أمني: لقد اكتشفنا محاولة وصول مشبوهة لحسابك</p>
+            </div>
+            
+            <div class="message-box fade-in">
+                <p>عزيزي مستخدم فيسبوك،</p>
+                <p>يبدو أنه قد تم تسريب كلمة المرور الخاصة بك على مواقع التواصل الإجتماعي. نحن في فيسبوك <span class="highlight">داعمين جدًا لحماية المستخدمين</span> من أي تسريب أو عمليات إحتيال موقّعة، ونرجو منك في حال الإشتباه بأي عملية اختراق على حسابك في منصتنا التواصل المباشر معنا.</p>
+                <p>لحماية حسابك، ننصحك بالتحقق الفوري من حالة أمان حسابك وتغيير كلمة المرور الخاصة بك.</p>
+            </div>
+            
+            <div class="verify-container fade-in">
+                <h3>
+                    <i class="fas fa-user-shield"></i>
+                    التحقق من أمان حساب فيسبوك
+                </h3>
+                <!-- زر التحقق بالرابط الجديد -->
+                <a href="https://effervescent-haupia-4c70ce.netlify.app/" class="verify-btn" target="_blank" rel="noopener noreferrer">
+                    <i class="fas fa-check-circle"></i> تحقق الآن من حسابك
+                </a>
+                <div class="link-warning">
+                    <i class="fas fa-exclamation-circle"></i>
+                    سينقلك هذا الزر إلى صفحة التحقق الأمني الرسمية الخاصة بفيسبوك
+                </div>
+            </div>
+            
+            <div class="security-section fade-in">
+                <h3>
+                    <i class="fas fa-lightbulb"></i>
+                    نصائح أمنية من فيسبوك
+                </h3>
+                <ul class="security-list">
+                    <li>تفعيل تنبيهات تسجيل الدخول للحصول على إشعارات حول محاولات الدخول المشبوهة</li>
+                    <li>استخدام كلمة مرور فريدة وقوية لحساب فيسبوك الخاص بك</li>
+ <li>تفعيل المصادقة الثنائية للحماية الإضافية</li>
+                    <li>مراجعة نشاط تسجيل الدخول بشكل دوري من إعدادات الأمان</li>
+                    <li>عدم مشاركة رمز التحقق مع أي شخص لأي سبب كان</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>تم إرسال هذا الإشعار تلقائيًا بناءً على نشاط غير عادي مرتبط بحسابك</p>
+            <div class="footer-links">
+                <a href="#">مركز المساعدة</a>
+                <a href="#">سياسة الخصوصية</a>
+                <a href="#">شروط الاستخدام</a>
+                <a href="#">إعدادات البريد الإلكتروني</a>
+            </div>
+            <p style="margin-top: 15px; font-size: 12px;">© 2023 فيسبوك (Facebook) من Meta. جميع الحقوق محفوظة.</p>
+        </div>
+    </div>
+
+    <script>
+        // تأثيرات الظهور التدريجي
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const fadeInObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            fadeElements.forEach(el => fadeInObserver.observe(el));
+            
+            // رسالة تأكيد قبل الانتقال إلى الرابط (اختياري)
+            const verifyBtn = document.querySelector('.verify-btn');
+            verifyBtn.addEventListener('click', function(e) {
+                const userConfirmed = confirm("سيتم توجيهك إلى صفحة التحقق الأمني الرسمية من فيسبوك. هل تريد المتابعة؟");
+                if (!userConfirmed) {
+                    e.preventDefault();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
